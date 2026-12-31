@@ -1,0 +1,408 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Why Choose Us - Pragathi Mushroom Farms{% endblock %}
+
+{% block content %}
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header">
+    <span class="header-decoration decoration-1">🌿</span>
+    <span class="header-decoration decoration-2">⭐</span>
+    <div class="container">
+        <div class="header-icon">
+            <!-- ========== Add fav icon========== -->
+        </div>
+        <h1>Why Choose Us</h1>
+        <p class="subtitle">
+            We combine tradition with innovation to bring you the finest organic mushrooms.
+        </p>
+    </div>
+</section>
+
+<!-- ========== WHY CHOOSE US (full) ========== -->
+<section class="section-padding" id="why">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-tag">Our Edge</span>
+            <h2 class="section-title">Why Pragathi Mushroom Farms?</h2>
+            <p class="section-subtitle">
+                Discover what sets us apart from the rest.
+            </p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card reveal delay-1">
+                <span class="icon">🌿</span>
+                <h4>100% Organic</h4>
+                <p>Grown without chemicals or pesticides, pure and natural.</p>
+            </div>
+            <div class="why-card reveal delay-2">
+                <span class="icon">🍄</span>
+                <h4>Premium Quality</h4>
+                <p>Handpicked and graded for the best taste and texture.</p>
+            </div>
+            <div class="why-card reveal delay-3">
+                <span class="icon">🛡️</span>
+                <h4>Hygienic Production</h4>
+                <p>State-of-the-art facilities ensuring food safety standards.</p>
+            </div>
+            <div class="why-card reveal delay-2">
+                <span class="icon">🚚</span>
+                <h4>Fast Delivery</h4>
+                <p>Fresh harvest delivered to your doorstep within hours.</p>
+            </div>
+            <div class="why-card reveal delay-3">
+                <span class="icon">👨‍🌾</span>
+                <h4>Expert Farmers</h4>
+                <p>Skilled team with decades of mushroom cultivation experience.</p>
+            </div>
+            <div class="why-card reveal delay-4">
+                <span class="icon">♻️</span>
+                <h4>Eco-Friendly Farming</h4>
+                <p>Sustainable practices that protect and nurture the environment.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ADDITIONAL: ACHIEVEMENT TIMELINE ========== -->
+<section class="section-padding" style="background: var(--bg);">
+    <div class="container text-center">
+        <span class="section-tag">Our Journey</span>
+        <h2 class="section-title">Milestones We're Proud Of</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:24px; margin-top:30px;">
+            <div style="background:var(--white); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow); border-bottom:3px solid var(--gold);">
+                <div style="font-size:2rem; font-weight:800; color:var(--primary);">2016</div>
+                <p style="color:#78909c; margin-top:8px;">Founded with a vision for organic farming.</p>
+            </div>
+            <div style="background:var(--white); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow); border-bottom:3px solid var(--gold);">
+                <div style="font-size:2rem; font-weight:800; color:var(--primary);">2018</div>
+                <p style="color:#78909c; margin-top:8px;">First commercial harvest – 500 kg/month.</p>
+            </div>
+            <div style="background:var(--white); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow); border-bottom:3px solid var(--gold);">
+                <div style="font-size:2rem; font-weight:800; color:var(--primary);">2021</div>
+                <p style="color:#78909c; margin-top:8px;">ISO 22000 certification and export readiness.</p>
+            </div>
+            <div style="background:var(--white); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow); border-bottom:3px solid var(--gold);">
+                <div style="font-size:2rem; font-weight:800; color:var(--primary);">2024</div>
+                <p style="color:#78909c; margin-top:8px;">100+ franchise partners, 5000+ happy customers.</p>
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+
+
+
+<!-- Font Awesome Icons (Ensure this is in your <head> if not already included) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ===================================================
+   SHARED STYLES & VARIABLES
+   =================================================== */
+:root {
+  --primary: #1e3a8a;       /* Deep blue - replace with your primary */
+  --primary-light: #eff6ff; /* Soft tint for hover states */
+  --gold: #d97706;          /* Vibrant accent gold */
+  --gold-glow: rgba(217, 119, 6, 0.25);
+  --white: #ffffff;
+  --bg-soft: #f8fafc;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-section, .stats-section {
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Base Fade-In Animation Trigger */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================================================
+   1. ACHIEVEMENT TIMELINE SECTION
+   =================================================== */
+.timeline-section {
+  background: var(--bg-soft);
+  padding: 80px 20px;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+  margin-top: 50px;
+  position: relative;
+}
+
+.timeline-card {
+  background: var(--white);
+  padding: 32px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  z-index: 1;
+}
+
+/* Glowing Top Indicator Bar */
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), #f59e0b);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transition: var(--transition);
+}
+
+/* Card Hover Effects */
+.timeline-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+
+.timeline-card:hover::before {
+  height: 6px;
+  box-shadow: 0 4px 12px var(--gold-glow);
+}
+
+.timeline-year-badge {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.timeline-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===================================================
+   2. STATS BAR SECTION
+   =================================================== */
+.stats-section {
+  background: var(--white);
+  padding: 70px 20px;
+}
+
+.stats-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+}
+
+.about-counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.counter-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.counter-item:hover {
+  background: var(--primary-light);
+  transform: scale(1.03);
+}
+
+/* Animated Icon Wrapper */
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(217, 119, 6, 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.icon-box i {
+  font-size: 1.5rem;
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+.counter-item:hover .icon-box {
+  background: var(--gold);
+  transform: rotate(8deg);
+}
+
+.counter-item:hover .icon-box i {
+  color: var(--white);
+}
+
+.counter-info .num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-info .lbl {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+</style>
+
+
+<!-- ========== STATS BAR ========== -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-wrapper animate-on-scroll">
+            <div class="about-counters">
+                <div class="counter-item">
+                    <div class="icon-box">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="counter-info">
+                        <div class="num" data-target="5000" data-suffix="+">0</div>
+                        <div class="lbl">Happy Customers</div>
+                    </div>
+                </div>
+
+                <div class="counter-item">
+                    <div class="icon-box">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="counter-info">
+                        <div class="num" data-target="100" data-suffix="+">0</div>
+                        <div class="lbl">Franchise Partners</div>
+                    </div>
+                </div>
+
+                <div class="counter-item">
+                    <div class="icon-box">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="counter-info">
+                        <div class="num" data-target="50" data-suffix="+">0</div>
+                        <div class="lbl">Daily Deliveries</div>
+                    </div>
+                </div>
+
+                <div class="counter-item">
+                    <div class="icon-box">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="counter-info">
+                        <div class="num" data-target="10" data-suffix="+">0</div>
+                        <div class="lbl">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div style="text-align:center; margin-top:30px;">
+            <a href="{% url 'core:order' %}" class="btn btn-primary">
+                <i class="fas fa-eye"></i> View Our Products
+            </a>
+        </div>
+                
+</section>
+
+<!-- ========== ANIMATION SCRIPT ========== -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Scroll-Triggered Entrance Animations
+    const observerOptions = { threshold: 0.2 };
+    
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                
+                // If the stats bar is triggered, start counting numbers
+                if (entry.target.querySelector(".num")) {
+                    startCounterAnimation();
+                }
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".animate-on-scroll").forEach(el => scrollObserver.observe(el));
+
+    // 2. Count-Up Animation for Stats
+    let countersStarted = false;
+    function startCounterAnimation() {
+        if (countersStarted) return;
+        countersStarted = true;
+
+        const counters = document.querySelectorAll(".num");
+        const speed = 60; // Speed of increment
+
+        counters.forEach(counter => {
+            const target = +counter.getAttribute("data-target");
+            const suffix = counter.getAttribute("data-suffix") || "";
+            let count = 0;
+            const step = Math.ceil(target / speed);
+
+            const updateCount = () => {
+                count += step;
+                if (count < target) {
+                    counter.innerText = count.toLocaleString() + suffix;
+                    setTimeout(updateCount, 30);
+                } else {
+                    counter.innerText = target.toLocaleString() + suffix;
+                }
+            };
+            updateCount();
+        });
+    }
+});
+</script>
+
+{% endblock %}

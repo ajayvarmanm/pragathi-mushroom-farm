@@ -1,0 +1,931 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Pragathi Farms{% endblock %}
+
+{% block content %}
+
+<style>
+/* =====================================
+   PRAGATHI FARMS - CONTACT V2
+===================================== */
+
+.contact-v2 {
+    --cv-green: #17652e;
+    --cv-dark: #102d21;
+    --cv-gold: #c9a54b;
+    --cv-cream: #f4f8ef;
+    --cv-text: #1d3429;
+    background: var(--cv-cream);
+    color: var(--cv-text);
+    overflow: hidden;
+}
+
+/* HERO */
+
+.cv-hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 90px 7%;
+    background:
+        radial-gradient(circle at 80% 40%, #d6ebd4, transparent 35%),
+        linear-gradient(125deg,#eff7e9,#dcefdc);
+}
+
+.cv-hero-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.cv-eyebrow {
+    display: inline-flex;
+    padding: 10px 17px;
+    border-radius: 50px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(23,101,46,.12);
+    color: var(--cv-green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.cv-hero h1 {
+    font-size: clamp(48px,6vw,82px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin: 25px 0;
+    color: var(--cv-dark);
+}
+
+.cv-hero h1 span {
+    display: block;
+    color: var(--cv-green);
+}
+
+.cv-hero p {
+    max-width: 480px;
+    color: #607469;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.cv-hero-btn {
+    display: inline-flex;
+    margin-top: 25px;
+    padding: 15px 26px;
+    background: var(--cv-green);
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.cv-hero-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px #17652e40;
+}
+
+/* 3D HERO VISUAL */
+
+.cv-visual {
+    min-height: 370px;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+    position: relative;
+}
+
+.cv-orbit {
+    width: 290px;
+    height: 290px;
+    border: 1px solid rgba(23,101,46,.2);
+    border-radius: 50%;
+    position: absolute;
+    animation: cvRotate 16s linear infinite;
+}
+
+.cv-orbit::before,
+.cv-orbit::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--cv-gold);
+    box-shadow: 0 0 25px #c9a54b80;
+}
+
+.cv-orbit::before {
+    top: 35px;
+    left: 30px;
+}
+
+.cv-orbit::after {
+    bottom: 35px;
+    right: 25px;
+    background: var(--cv-green);
+}
+
+.cv-glass {
+    width: 245px;
+    height: 245px;
+    border-radius: 45% 55% 60% 40%;
+    background: linear-gradient(145deg,
+        rgba(255,255,255,.85),
+        rgba(194,225,190,.45));
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow:
+        25px 30px 60px #315d3b25,
+        inset 0 0 35px #ffffff90;
+    display: grid;
+    place-items: center;
+    font-size: 100px;
+    transform-style: preserve-3d;
+    animation: cvFloat 5s ease-in-out infinite;
+    backdrop-filter: blur(15px);
+}
+
+.cv-floating-card {
+    position: absolute;
+    bottom: 20px;
+    right: 0;
+    padding: 17px 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid white;
+    box-shadow: 0 15px 40px #244c2d18;
+    backdrop-filter: blur(15px);
+    font-size: 13px;
+    font-weight: 700;
+    animation: cvFloat 4s ease-in-out infinite reverse;
+}
+
+@keyframes cvFloat {
+    0%,100% { transform: translateY(0) rotateY(-8deg); }
+    50% { transform: translateY(-18px) rotateY(8deg); }
+}
+
+@keyframes cvRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* CONTACT MAIN */
+
+.cv-main {
+    padding: 100px 7%;
+    background: #f8faf6;
+}
+
+.cv-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.cv-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.cv-heading h2 {
+    font-size: clamp(32px,4vw,48px);
+    color: var(--cv-dark);
+    font-weight: 850;
+    margin: 12px 0;
+}
+
+.cv-heading p {
+    color: #718076;
+}
+
+.cv-main-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* GLASS FORM */
+
+.cv-form-card {
+    padding: 40px;
+    border-radius: 28px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid white;
+    box-shadow: 0 25px 70px rgba(26,68,39,.09);
+    backdrop-filter: blur(20px);
+}
+
+.cv-form-card h3 {
+    color: var(--cv-dark);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.cv-form-card > p {
+    color: #7a887e;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.cv-field {
+    margin-bottom: 19px;
+}
+
+.cv-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--cv-text);
+}
+
+.cv-field input,
+.cv-field textarea,
+.cv-field select {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #dce7dc;
+    background: #f8faf7;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--cv-dark);
+    transition: .3s;
+    box-sizing: border-box;
+}
+
+.cv-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.cv-field input:focus,
+.cv-field textarea:focus,
+.cv-field select:focus {
+    border-color: var(--cv-green);
+    background: white;
+    box-shadow: 0 0 0 4px #17652e12;
+    transform: translateY(-2px);
+}
+
+.cv-submit {
+    width: 100%;
+    border: none;
+    padding: 17px;
+    border-radius: 13px;
+    background: linear-gradient(110deg,#17652e,#268a43);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cv-submit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px #17652e35;
+}
+
+.cv-alert {
+    padding: 16px 18px;
+    background: #e2f5e7;
+    color: #17652e;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    animation: cvAppear .5s ease both;
+}
+
+.cv-errors {
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@keyframes cvAppear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* INFO PANEL */
+
+.cv-info-panel {
+    background: linear-gradient(145deg,#102d21,#174a2e);
+    border-radius: 28px;
+    padding: 40px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.cv-info-panel::before {
+    content: "";
+    width: 270px;
+    height: 270px;
+    position: absolute;
+    right: -120px;
+    top: -100px;
+    border-radius: 50%;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 0 0 35px #ffffff08,
+                0 0 0 70px #ffffff05;
+}
+
+.cv-info-panel h3 {
+    font-size: 32px;
+    font-weight: 850;
+    margin-bottom: 12px;
+}
+
+.cv-info-panel h3 span {
+    color: #d9b65a;
+}
+
+.cv-info-panel > p {
+    color: #b7cbbb;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.cv-info-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 18px 0;
+    border-bottom: 1px solid #ffffff18;
+    position: relative;
+    z-index: 1;
+}
+
+.cv-info-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #ffffff13;
+    color: #e4c46b;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.cv-info-item:hover .cv-info-icon {
+    background: #d0ad55;
+    color: #143321;
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.cv-info-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.cv-info-item a,
+.cv-info-item small {
+    color: #c2d5c6;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* MAP */
+
+.cv-map-section {
+    padding: 90px 7%;
+    background: #edf4e9;
+}
+
+.cv-map-card {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.cv-map-copy h2 {
+    font-size: 38px;
+    color: var(--cv-dark);
+    line-height: 1.2;
+}
+
+.cv-map-copy p {
+    color: #738276;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.cv-map-frame {
+    overflow: hidden;
+    border-radius: 25px;
+    border: 7px solid white;
+    box-shadow: 0 20px 50px #1d492019;
+}
+
+.cv-map-frame iframe {
+    width: 100%;
+    height: 350px;
+    display: block;
+    border: 0;
+}
+
+/* SCROLL REVEAL */
+
+.cv-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.cv-reveal.cv-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cv-delay-1 { transition-delay: .12s; }
+.cv-delay-2 { transition-delay: .24s; }
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .cv-hero-inner,
+    .cv-main-grid,
+    .cv-map-card {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-hero {
+        padding: 75px 6%;
+    }
+
+    .cv-visual {
+        min-height: 310px;
+    }
+
+    .cv-map-copy {
+        text-align: center;
+    }
+}
+
+@media(max-width:600px) {
+    .cv-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .cv-hero {
+        padding: 65px 22px;
+    }
+
+    .cv-main {
+        padding: 65px 20px;
+    }
+
+    /* Hide the Google Maps section on mobile only.
+       Desktop and tablet layouts remain unchanged. */
+    .cv-map-section {
+        display: none !important;
+    }
+
+    .cv-form-card,
+    .cv-info-panel {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .cv-glass {
+        width: 200px;
+        height: 200px;
+        font-size: 75px;
+    }
+
+    .cv-orbit {
+        width: 240px;
+        height: 240px;
+    }
+
+    .cv-floating-card {
+        right: -5px;
+        bottom: 0;
+    }
+
+    .cv-map-frame iframe {
+        height: 270px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .cv-v2 *,
+    .cv-v2 *::before,
+    .cv-v2 *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="contact-v2 cv-v2">
+
+    <!-- HERO -->
+    <section class="cv-hero">
+
+        <div class="cv-hero-inner">
+
+            <div class="cv-reveal">
+                <span class="cv-eyebrow">
+                    ✦ WE ARE HERE FOR YOU
+                </span>
+
+                <h1>
+                    Let's Start
+                    <span>A Conversation.</span>
+                </h1>
+
+                <p>
+                    Have questions about our fresh mushrooms,
+                    bulk orders or franchise opportunities?
+                    Our team is ready to help you.
+                </p>
+
+                <a href="#cv-contact-form" class="cv-hero-btn">
+                    Send Us a Message &nbsp; →
+                </a>
+            </div>
+
+            <div class="cv-visual cv-reveal cv-delay-1">
+
+                <div class="cv-orbit"></div>
+
+                <div class="cv-glass">
+                    🍄
+                </div>
+
+                <div class="cv-floating-card">
+                    <span style="color:#17652e;">●</span>
+                    We're Ready to Help
+                    <br>
+                    <small style="color:#718076;">
+                        Let's connect today
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="cv-main" id="cv-contact-form">
+
+        <div class="cv-container">
+
+            <div class="cv-heading cv-reveal">
+
+                <span class="cv-eyebrow">
+                    GET IN TOUCH
+                </span>
+
+                <h2>How Can We Help You?</h2>
+
+                <p>
+                    Send us your enquiry. We'd love to hear from you.
+                </p>
+
+            </div>
+
+
+            <div class="cv-main-grid">
+
+                <!-- FORM -->
+                <div class="cv-form-card cv-reveal">
+
+                    <h3>Send a Message ✉</h3>
+
+                    <p>
+                        Fill in the details and our team will
+                        get back to you shortly.
+                    </p>
+
+                    {% if success %}
+                    <div class="cv-alert" role="status">
+                        <strong>✓ Message submitted successfully!</strong>
+                        <br>
+                        Thank you for contacting Pragathi Farms.
+                        Our team will get back to you soon.
+                    </div>
+                    {% endif %}
+
+                    <form method="post"
+                          action="{% url 'core:contact' %}">
+
+                        {% csrf_token %}
+
+                        <div class="cv-field">
+                            <label for="{{ form.full_name.id_for_label }}">
+                                Full Name *
+                            </label>
+
+                            {{ form.full_name }}
+
+                            {% for error in form.full_name.errors %}
+                                <div class="cv-errors">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="cv-field">
+                            <label for="{{ form.phone.id_for_label }}">
+                                Phone Number *
+                            </label>
+
+                            {{ form.phone }}
+
+                            {% for error in form.phone.errors %}
+                                <div class="cv-errors">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="cv-field">
+                            <label for="{{ form.email.id_for_label }}">
+                                Email Address *
+                            </label>
+
+                            {{ form.email }}
+
+                            {% for error in form.email.errors %}
+                                <div class="cv-errors">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="cv-field">
+                            <label for="{{ form.subject.id_for_label }}">
+                                Subject *
+                            </label>
+
+                            {{ form.subject }}
+
+                            {% for error in form.subject.errors %}
+                                <div class="cv-errors">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="cv-field">
+                            <label for="{{ form.message.id_for_label }}">
+                                Your Message *
+                            </label>
+
+                            {{ form.message }}
+
+                            {% for error in form.message.errors %}
+                                <div class="cv-errors">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        {% if form.non_field_errors %}
+                            <div class="cv-errors">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="cv-submit">
+                            ✉ &nbsp; Send My Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- CONTACT INFORMATION -->
+                <div class="cv-info-panel cv-reveal cv-delay-1">
+
+                    <h3>Let's <span>Connect.</span></h3>
+
+                    <p>
+                        We're happy to assist you with product
+                        enquiries, mushroom orders, business
+                        partnerships and franchise opportunities.
+                    </p>
+
+
+                    <div class="cv-info-item">
+
+                        <div class="cv-info-icon">☎</div>
+
+                        <div>
+                            <strong>Call Us</strong>
+                            <a href="tel:+919384256530">
+                                +91 93842 56530
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <div class="cv-info-item">
+
+                        <div class="cv-info-icon">✉</div>
+
+                        <div>
+                            <strong>Email Us</strong>
+                            <a href="mailto:info@pragathifarms.com">
+                                info@pragathifarms.com
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <div class="cv-info-item">
+
+                        <div class="cv-info-icon">⌖</div>
+
+                        <div>
+                            <strong>Our Location</strong>
+                            <small>
+                                Pragathi Mushroom Farms,
+                                Karnataka, India
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="cv-info-item">
+
+                        <div class="cv-info-icon">◷</div>
+
+                        <div>
+                            <strong>Working Hours</strong>
+                            <small>
+                                Monday – Saturday
+                                <br>
+                                8:00 AM – 6:00 PM
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <a href="https://wa.me/919384256530"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       style="
+                       display:inline-flex;
+                       margin-top:30px;
+                       padding:14px 22px;
+                       background:#d1ad55;
+                       color:#173321;
+                       border-radius:50px;
+                       text-decoration:none;
+                       font-weight:800;
+                       font-size:14px;">
+
+                        WhatsApp Us &nbsp; ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOCATION -->
+    <section class="cv-map-section">
+
+        <div class="cv-map-card">
+
+            <div class="cv-map-copy cv-reveal">
+
+                <span class="cv-eyebrow">
+                    FIND OUR FARM
+                </span>
+
+                <h2>
+                    Let's Meet
+                    <br>
+                    & Connect.
+                </h2>
+
+                <p>
+                    Want to know more about our farming practices
+                    or business opportunities? Get in touch with
+                    our team to plan your next conversation.
+                </p>
+
+            </div>
+
+
+            <div class="cv-map-frame cv-reveal cv-delay-1">
+
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4721812.930674478!2d73.68506080749164!3d15.020839568732512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba35a4c37bf488f%3A0x41f1d28cd1757cd5!2sKarnataka!5e1!3m2!1sen!2sin!4v1798628996448!5m2!1sen!2sin"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- SCROLL ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const revealElements = document.querySelectorAll(".cv-reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            function(entries) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("cv-visible");
+
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach(function(element) {
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function(element) {
+            element.classList.add("cv-visible");
+        });
+
+    }
+
+});
+</script>
+<!-- AUTO SCROLL TO CONTACT FORM AFTER SUCCESS -->
+{% if success %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    setTimeout(function () {
+
+        const contactSection = document.getElementById('cv-contact-form');
+
+        if (contactSection) {
+
+            const headerOffset = 100;
+
+            const position =
+                contactSection.getBoundingClientRect().top +
+                window.scrollY -
+                headerOffset;
+
+            window.scrollTo({
+                top: position,
+                behavior: 'smooth'
+            });
+
+        }
+
+    }, 500);
+
+});
+</script>
+{% endif %}
+
+{% endblock %}

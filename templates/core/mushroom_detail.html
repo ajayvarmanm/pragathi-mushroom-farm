@@ -1,0 +1,251 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ mushroom.title }} | Pragathi Farms{% endblock %}
+
+{% block content %}
+
+<div class="mushroom-detail-page">
+
+    <!-- HERO -->
+    <section class="md-hero">
+        <div class="md-hero-glow"></div>
+
+        <div class="md-container md-hero-grid">
+
+            <div class="md-hero-content md-reveal">
+                <a href="{% url 'core:varieties' %}" class="md-breadcrumb">
+                    <i class="fas fa-arrow-left"></i>
+                    All Mushroom Varieties
+                </a>
+
+                <span class="md-eyebrow">
+                    <i class="fas fa-leaf"></i>
+                    {{ mushroom.badge }}
+                </span>
+
+                <h1>
+                    {{ mushroom.title }}
+                </h1>
+
+                <p class="md-hero-description">
+                    {{ mushroom.description }}
+                </p>
+
+                <a href="#md-about" class="md-primary-button">
+                    Discover More
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+
+                <div class="md-hero-note">
+                    <span><i class="fas fa-seedling"></i> Farm focused</span>
+                    <span><i class="fas fa-leaf"></i> Mushroom varieties</span>
+                </div>
+            </div>
+
+            <div class="md-hero-visual md-reveal">
+                <div class="md-orbit md-orbit-one"></div>
+                <div class="md-orbit md-orbit-two"></div>
+
+                <div class="md-image-frame">
+                    <img src="{% static mushroom.image %}"
+                         alt="{{ mushroom.title }}"
+                         class="md-hero-image">
+                </div>
+
+                <div class="md-floating-card md-glass">
+                    <span class="md-floating-icon">
+                        <i class="fas fa-spa"></i>
+                    </span>
+                    <div>
+                        <strong>Pragathi Farms</strong>
+                        <small>Explore our mushroom varieties</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="md-scroll-indicator">
+            <span>SCROLL TO EXPLORE</span>
+            <i class="fas fa-arrow-down"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="md-about md-section" id="md-about">
+        <div class="md-container md-about-grid">
+
+            <div class="md-section-heading md-reveal">
+                <span class="md-section-label">GET TO KNOW IT</span>
+                <h2>
+                    A closer look at
+                    <span>{{ mushroom.short_title }}</span>
+                </h2>
+            </div>
+
+            <div class="md-about-copy md-reveal">
+                <span class="md-about-symbol">“</span>
+                <p>{{ mushroom.about }}</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="md-benefits md-section">
+        <div class="md-container">
+
+            <div class="md-centered-heading md-reveal">
+                <span class="md-section-label">WHAT MAKES IT SPECIAL</span>
+                <h2>Key Characteristics</h2>
+                <p>Discover the distinctive qualities of {{ mushroom.short_title }}.</p>
+            </div>
+
+            <div class="md-benefit-grid">
+
+                {% for benefit in mushroom.benefits %}
+                <article class="md-benefit-card md-glass md-reveal">
+
+                    <span class="md-benefit-number">
+                        0{{ forloop.counter }}
+                    </span>
+
+                    <div class="md-benefit-icon">
+                        <i class="{{ benefit.icon }}"></i>
+                    </div>
+
+                    <h3>{{ benefit.title }}</h3>
+                    <p>{{ benefit.description }}</p>
+
+                    <span class="md-card-line"></span>
+
+                </article>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NUTRITION -->
+    <section class="md-nutrition md-section">
+        <div class="md-container md-nutrition-grid">
+
+            <div class="md-nutrition-intro md-reveal">
+                <span class="md-section-label">KNOW WHAT'S INSIDE</span>
+
+                <h2>
+                    Nutrition meets
+                    <span>nature.</span>
+                </h2>
+
+                <p>
+                    Explore the nutritional information associated with
+                    {{ mushroom.short_title }}.
+                </p>
+
+                <div class="md-nutrition-decoration">
+                    <i class="fas fa-seedling"></i>
+                </div>
+            </div>
+
+            <div class="md-nutrition-panel md-glass md-reveal">
+
+                <div class="md-nutrition-panel-header">
+                    <div>
+                        <span>Nutrition Profile</span>
+                        <h3>{{ mushroom.nutrition_title }}</h3>
+                    </div>
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+
+                {% for item in mushroom.nutrition %}
+                <div class="md-nutrition-row">
+                    <span>{{ item.name }}</span>
+                    <strong>{{ item.amount }}</strong>
+                </div>
+                {% endfor %}
+
+                <p class="md-nutrition-footnote">
+                    Values and descriptions are reproduced from the
+                    existing mushroom information on this website.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+<!-- ORDER NOW + EXPLORE MORE -->
+<section class="md-cta md-section">
+    <div class="md-container">
+        <div class="md-cta-inner md-reveal">
+
+            <span class="md-section-label">READY TO ORDER?</span>
+
+            <h2>Bring Fresh Mushrooms to Your Table</h2>
+
+            <p>
+                Interested in {{ mushroom.short_title }}?
+                Contact Pragathi Farms and place your order today.
+            </p>
+
+            <div class="md-cta-buttons">
+
+                <a href="{% url 'core:order' %}?product={{ mushroom.title|urlencode }}"
+                   class="md-primary-button">
+
+                    <i class="fas fa-shopping-cart"></i>
+                    Order Now
+
+                </a>
+
+                <a href="{% url 'core:varieties' %}"
+                   class="md-secondary-button">
+
+                    Explore Other Varieties
+                    <i class="fas fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const elements = document.querySelectorAll(
+        ".md-reveal"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(el => el.classList.add("md-visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("md-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+    });
+
+    elements.forEach(el => observer.observe(el));
+});
+</script>
+{% endblock %}

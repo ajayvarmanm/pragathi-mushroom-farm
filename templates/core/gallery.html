@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery - Pragathi Mushroom Farms{% endblock %}
+
+{% block content %}
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header">
+    <!-- Decorative elements -->
+    <span class="header-decoration decoration-1">🍄</span>
+    <span class="header-decoration decoration-2">🌱</span>
+
+    <div class="container">
+        
+        <h1>Our Gallery</h1>
+        <p class="subtitle">
+            A glimpse into our farms, produce, and passionate team.
+        </p>
+    </div>
+</section>
+
+<!-- ========== GALLERY CATEGORIES ========== -->
+<section class="section-padding">
+    <div class="container">
+        <div class="gallery-categories">
+            <span class="active" data-filter="all">📸 All</span>
+            <span data-filter="farm">🌱 Farm</span>
+            <span data-filter="mushrooms">🍄 Mushrooms</span>
+            <span data-filter="team">👨‍🌾 Team</span>
+            <span data-filter="delivery">🚚 Delivery</span>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Each item should have a data-category attribute for filtering -->
+            <div class="gallery-item reveal delay-1" data-category="farm">
+                <img src="{% static 'images/gallery/Farm-view.jpg' %}" alt="Farm View" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Farm View</div>
+            </div>
+            <div class="gallery-item reveal delay-2" data-category="mushrooms">
+                <img src="{% static 'images/mushrooms/Milky.jpg' %}" alt="Organic Farming" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Fresh Harvest</div>
+            </div>
+            <div class="gallery-item reveal delay-3" data-category="team">
+                <img src="{% static 'images/gallery/Team.jpg' %}" alt="Our Team" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Our Team</div>
+            </div>
+            <div class="gallery-item reveal delay-4" data-category="delivery">
+                <img src="{% static 'images/gallery/delivery.png' %}" alt="Delivery" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Delivery</div>
+            </div>
+            <div class="gallery-item reveal delay-2" data-category="farm">
+                <img src="{% static 'images/gallery/Fresh-harvest.jpg' %}" alt="Fresh Harvest" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Organic Farming</div>
+            </div>
+            <div class="gallery-item reveal delay-3" data-category="mushrooms">
+                <img src="{% static 'images/products/Shiitake Mushroom Pack.jpg' %}" alt="Premium Quality" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Premium Quality</div>
+            </div>
+            <div class="gallery-item reveal delay-4" data-category="team">
+                <img src="{% static 'images/gallery/expert farmer.png' %}" alt="Expert Farmers" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Expert Farmers</div>
+            </div>
+            <div class="gallery-item reveal delay-5" data-category="delivery">
+                <img src="{% static 'images/gallery/package.png' %}" alt="Packaging" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                <div class="overlay">Packaging</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  
+
+<!-- ========== VIDEO GALLERY SECTION ========== -->
+<section class="section-padding gallery-video-section" style="background: var(--bg);">
+    <div class="container text-center">
+        <span class="section-tag">Videos</span>
+        <h2 class="section-title">Watch Our Story</h2>
+        <p class="section-subtitle">
+            See our farming process, behind-the-scenes, and the people behind the brand.
+        </p>
+
+        <div class="gallery-video-grid">
+            <!-- Video 1 -->
+            <article class="gallery-video-card">
+                <div class="gallery-video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/W2_DsDRR3oY?si=pNjHJjcvlA7lrqEM"
+                        title="How We Grow Mushrooms"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+                <a class="gallery-mobile-watch-btn" href="https://www.youtube.com/watch?v=W2_DsDRR3oY" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                    <span>Watch on YouTube</span>
+                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <div class="gallery-video-content">
+                    <h3>How We Grow Mushrooms</h3>
+                    <p>Watch our step-by-step cultivation process.</p>
+                </div>
+            </article>
+
+            <!-- Video 2 -->
+            <article class="gallery-video-card">
+                <div class="gallery-video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/Bt-0TtWpckM?si=R-f2zu3hFrHn6MKn"
+                        title="Behind the Scenes"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+                <a class="gallery-mobile-watch-btn" href="https://www.youtube.com/watch?v=Bt-0TtWpckM" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                    <span>Watch on YouTube</span>
+                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <div class="gallery-video-content">
+                    <h3>Behind the Scenes</h3>
+                    <p>Meet our team and see our daily operations.</p>
+                </div>
+            </article>
+
+            <!-- Video 3 -->
+            <article class="gallery-video-card">
+                <div class="gallery-video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/v-4R8mPRLWQ?si=M46XJMDGUPPecJCN"
+                        title="Customer Stories"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+                <a class="gallery-mobile-watch-btn" href="https://www.youtube.com/watch?v=v-4R8mPRLWQ" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                    <span>Watch on YouTube</span>
+                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <div class="gallery-video-content">
+                    <h3>Customer Stories</h3>
+                    <p>Hear from our happy customers and partners.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ========== GALLERY STATS ========== -->
+<!-- ========== OUR COMMITMENT ========== -->
+<section class="section-padding" style="background: var(--white);">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-tag">Our Commitment</span>
+            <h2 class="section-title">Quality You Can Trust</h2>
+            <p class="section-subtitle">
+                We go beyond growing mushrooms – we build a healthier future with every harvest.
+            </p>
+        </div>
+
+        <div class="commitment-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:28px; margin-top:20px;">
+            <!-- Item 1 -->
+            <div style="text-align:center; background:var(--bg); padding:30px 20px; border-radius:var(--radius); box-shadow:var(--shadow);">
+                <i class="fas fa-leaf" style="font-size:2.8rem; color:var(--primary);"></i>
+                <h4 style="margin:16px 0 8px;">100% Organic</h4>
+                <p style="color:#78909c; font-size:0.95rem;">Certified organic – no chemicals, no pesticides.</p>
+            </div>
+            <!-- Item 2 -->
+            <div style="text-align:center; background:var(--bg); padding:30px 20px; border-radius:var(--radius); box-shadow:var(--shadow);">
+                <i class="fas fa-recycle" style="font-size:2.8rem; color:var(--gold);"></i>
+                <h4 style="margin:16px 0 8px;">Zero Waste Farming</h4>
+                <p style="color:#78909c; font-size:0.95rem;">We recycle all organic waste into compost.</p>
+            </div>
+            <!-- Item 3 -->
+            <div style="text-align:center; background:var(--bg); padding:30px 20px; border-radius:var(--radius); box-shadow:var(--shadow);">
+                <i class="fas fa-hand-holding-heart" style="font-size:2.8rem; color:var(--primary-light);"></i>
+                <h4 style="margin:16px 0 8px;">Farm-to-Table</h4>
+                <p style="color:#78909c; font-size:0.95rem;">Freshly harvested and delivered within hours.</p>
+            </div>
+            <!-- Item 4 -->
+            <div style="text-align:center; background:var(--bg); padding:30px 20px; border-radius:var(--radius); box-shadow:var(--shadow);">
+                <i class="fas fa-shield-alt" style="font-size:2.8rem; color:var(--gold);"></i>
+                <h4 style="margin:16px 0 8px;">Quality Assured</h4>
+                <p style="color:#78909c; font-size:0.95rem;">Rigorous quality checks at every stage.</p>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+            <a href="{% url 'core:order' %}" class="btn btn-primary">
+                <i class="fas fa-shopping-bag"></i> Explore Our Products
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.gallery-categories span');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            this.classList.add('active');
+
+            const filter = this.getAttribute('data-filter');
+
+            galleryItems.forEach(item => {
+                if (filter === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    const category = item.getAttribute('data-category');
+                    if (category === filter) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        });
+    });
+});
+
+</script>
+
+{% endblock %}

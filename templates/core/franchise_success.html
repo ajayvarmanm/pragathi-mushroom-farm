@@ -1,0 +1,265 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Application Submitted | Pragathi Farms
+{% endblock %}
+
+{% block content %}
+
+<style>
+.franchise-success {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #e5f2df, transparent 35%),
+        linear-gradient(135deg, #f7faf5, #edf5e9);
+}
+
+.franchise-success-card {
+    width: 100%;
+    max-width: 690px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid #e3ecdf;
+    border-radius: 28px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(24,70,37,.12);
+    animation: successEntry .7s ease both;
+}
+
+.success-check {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg,#319b51,#176c36);
+    color: white;
+    border-radius: 50%;
+    font-size: 45px;
+    box-shadow: 0 12px 35px rgba(34,130,65,.25);
+    animation: checkPop .7s .2s ease both;
+}
+
+.success-label {
+    color: #b79543;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.franchise-success-card h1 {
+    color: #173d29;
+    font-size: clamp(30px,5vw,43px);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.franchise-success-card > p {
+    color: #68796c;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.success-next-steps {
+    margin: 30px 0;
+    padding: 22px;
+    text-align: left;
+    background: #f5f9f2;
+    border: 1px solid #e3ecdf;
+    border-radius: 17px;
+}
+
+.success-next-steps h3 {
+    color: #214b30;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.success-step {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    margin: 15px 0;
+}
+
+.success-step span {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e0efdf;
+    color: #26733c;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.success-step strong {
+    display: block;
+    color: #244c31;
+    font-size: 14px;
+}
+
+.success-step small {
+    display: block;
+    color: #78877a;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.success-actions a {
+    text-decoration: none !important;
+    padding: 14px 23px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.success-primary {
+    color: white !important;
+    background: #24743b;
+}
+
+.success-secondary {
+    color: #24743b !important;
+    border: 1px solid #24743b;
+}
+
+.success-actions a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #174d2c25;
+}
+
+@keyframes successEntry {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes checkPop {
+    from {
+        transform: scale(.3) rotate(-30deg);
+    }
+    to {
+        transform: scale(1) rotate(0);
+    }
+}
+
+@media(max-width:550px) {
+    .franchise-success-card {
+        padding: 35px 20px;
+    }
+
+    .success-actions a {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .franchise-success-card,
+    .success-check {
+        animation: none;
+    }
+}
+</style>
+
+<section class="franchise-success">
+
+    <div class="franchise-success-card">
+
+        <div class="success-check">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <span class="success-label">
+            PRAGATHI FARMS · APPLICATION RECEIVED
+        </span>
+
+        <h1>Thank You for Your Interest!</h1>
+
+        <p>
+            Your franchise application has been successfully
+            submitted. We appreciate your interest in joining
+            the Pragathi Farms family.
+        </p>
+
+        <div class="success-next-steps">
+
+            <h3>What Happens Next?</h3>
+
+            <div class="success-step">
+                <span>01</span>
+                <div>
+                    <strong>Application Review</strong>
+                    <small>
+                        Our team will review your submitted application.
+                    </small>
+                </div>
+            </div>
+
+            <div class="success-step">
+                <span>02</span>
+                <div>
+                    <strong>Personal Discussion</strong>
+                    <small>
+                        Our franchise team will contact you to
+                        discuss your interests and requirements.
+                    </small>
+                </div>
+            </div>
+
+            <div class="success-step">
+                <span>03</span>
+                <div>
+                    <strong>Explore the Opportunity</strong>
+                    <small>
+                        Learn more about the franchise model,
+                        support and business possibilities.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="success-actions">
+
+            <a href="{% url 'core:home' %}"
+               class="success-primary">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </a>
+
+            <a href="{% url 'core:order' %}"
+               class="success-secondary">
+                <i class="fas fa-leaf"></i>
+                Explore Products
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed | Pragathi Mushroom Farms{% endblock %}
+
+{% block content %}
+<style>
+.order-success-page {
+    min-height: calc(100vh - 150px);
+    display: grid;
+    place-items: center;
+    padding: 70px 18px;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(201,166,78,.12), transparent 28%),
+      linear-gradient(135deg, #f5f8f1, #edf5eb);
+}
+.order-success-card {
+    width: min(620px, 100%);
+    padding: 48px 38px;
+    text-align: center;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(30,99,55,.12);
+    border-radius: 28px;
+    box-shadow: 0 25px 75px rgba(20,65,35,.13);
+    animation: orderCardIn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.order-success-icon {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(145deg,#2d914c,#176132);
+    box-shadow: 0 12px 30px rgba(31,119,59,.25);
+    animation: orderPop .65s .15s cubic-bezier(.2,1.5,.5,1) both;
+}
+.order-success-icon i { font-size: 48px; }
+.order-success-card .eyebrow {
+    color: #b08d3e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.order-success-card h1 {
+    margin: 12px 0;
+    color: #183b26;
+    font-size: clamp(29px,5vw,42px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+.order-success-card > p {
+    color: #6b7b70;
+    line-height: 1.7;
+    font-size: 14px;
+}
+.order-success-details {
+    margin: 28px 0;
+    padding: 20px;
+    text-align: left;
+    background: #f5f8f2;
+    border: 1px solid #e3ecdf;
+    border-radius: 17px;
+}
+.order-success-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e4ebe0;
+    font-size: 13px;
+}
+.order-success-details .detail-row:last-child { border-bottom: 0; }
+.order-success-details span { color: #718075; }
+.order-success-details strong {
+    color: #234b30;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+.order-success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.order-success-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 22px;
+    border-radius: 40px;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform .25s, background .25s;
+}
+.order-success-actions a:hover { transform: translateY(-3px); }
+.order-success-primary {
+    color: #fff !important;
+    background: #26753c;
+}
+.order-success-secondary {
+    color: #26753c !important;
+    border: 1px solid #26753c;
+    background: #fff;
+}
+.order-confetti {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+}
+.order-confetti span {
+    position: absolute;
+    top: -20px;
+    left: var(--x);
+    width: 8px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--c);
+    opacity: 0;
+    animation: confettiFall var(--d) var(--delay) ease-in forwards;
+}
+@keyframes orderCardIn {
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes orderPop {
+    from { opacity: 0; transform: scale(.35) rotate(-25deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes confettiFall {
+    0% { opacity: 0; transform: translateY(-10px) rotate(0); }
+    10% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(105vh) rotate(680deg); }
+}
+@media(max-width:520px) {
+    .order-success-card { padding: 36px 20px; }
+    .order-success-details .detail-row { flex-direction: column; gap: 4px; }
+    .order-success-details strong { text-align: left; }
+    .order-success-actions a { width: 100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .order-success-card,.order-success-icon,.order-confetti span {
+        animation: none !important;
+    }
+}
+</style>
+
+<section class="order-success-page">
+    <div class="order-confetti" aria-hidden="true" id="orderConfetti"></div>
+
+    <div class="order-success-card">
+        <div class="order-success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <span class="eyebrow">PRAGATHI FARMS · ORDER RECEIVED</span>
+        <h1>Your order has been placed!</h1>
+        <p>
+            Thank you, {{ order.customer_name }}. We have received your order.
+            Our farm team will contact you to confirm the details and delivery.
+        </p>
+
+        <div class="order-success-details">
+            <div class="detail-row">
+                <span>Order reference</span>
+                <strong>{{ order.order_number }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Product</span>
+                <strong>{{ order.product_name }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Quantity</span>
+                <strong>{{ order.quantity }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Phone</span>
+                <strong>{{ order.phone }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Delivery address</span>
+                <strong>{{ order.address }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Order status</span>
+                <strong>Received · Awaiting confirmation</strong>
+            </div>
+        </div>
+
+        <div class="order-success-actions">
+            <a href="{% url 'core:order' %}" class="order-success-primary">
+                <i class="fas fa-store"></i> Continue Shopping
+            </a>
+            <a href="{% url 'core:home' %}" class="order-success-secondary">
+                Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const holder = document.getElementById('orderConfetti');
+    if (!holder) return;
+
+    const colors = ['#26753c', '#d0ad55', '#f1d98e', '#8dbb83', '#ffffff'];
+
+    for (let i = 0; i < 65; i++) {
+        const piece = document.createElement('span');
+        piece.style.setProperty('--x', `${Math.random() * 100}%`);
+        piece.style.setProperty('--c', colors[i % colors.length]);
+        piece.style.setProperty('--d', `${2.5 + Math.random() * 2.5}s`);
+        piece.style.setProperty('--delay', `${Math.random() * 1.1}s`);
+        holder.appendChild(piece);
+    }
+});
+</script>
+{% endblock %}

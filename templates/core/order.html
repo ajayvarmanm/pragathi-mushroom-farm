@@ -1,0 +1,810 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Products - Pragathi Mushroom Farms{% endblock %}
+
+{% block content %}
+
+<!-- Font Awesome & Google Fonts -->
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ===================================================
+   PRODUCT & CART STYLES
+   =================================================== */
+:root {
+  --primary: #1b5e20;
+  --primary-light: #e8f5e9;
+  --gold: #d97706;
+  --gold-hover: #b45309;
+  --white: #ffffff;
+  --bg-soft: #f8fafc;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --radius: 16px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* Premium Floating Bottom-Centre Cart */
+
+.floating-cart-btn {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 24px !important;
+
+    transform: translateX(-50%);
+
+    background: rgba(21, 61, 41, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    color: #ffffff;
+    padding: 14px 30px;
+    border-radius: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    cursor: pointer;
+    z-index: 1050;
+
+    border: 1px solid rgba(229, 197, 116, .5);
+    box-shadow: 0 12px 35px rgba(0,0,0,.22);
+
+    transition: background .3s ease, box-shadow .3s ease;
+    animation: cartFloatIn .6s ease both;
+}
+
+.floating-cart-btn:hover {
+    background: #174d2c;
+    box-shadow: 0 16px 40px rgba(0,0,0,.28);
+}
+
+.cart-count-badge {
+    background: #d9b65b;
+    color: #173d29;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+@keyframes cartFloatIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 25px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (max-width: 600px) {
+    .floating-cart-btn {
+        bottom: 16px !important;
+        padding: 12px 25px;
+        gap: 10px;
+        white-space: nowrap;
+    }
+}
+
+
+/* Product Cards */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 28px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+
+.product-image {
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  height: 200px;
+  position: relative;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.08);
+}
+
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-add-cart {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid rgba(27, 94, 32, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-add-cart:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-buy-now {
+  background: linear-gradient(135deg, var(--gold), #f59e0b);
+  color: var(--white);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-buy-now:hover {
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Slide-out Cart Drawer */
+.cart-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.cart-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  background: var(--white);
+  z-index: 9999;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-drawer.active {
+  right: 0;
+}
+
+.cart-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-body {
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cart-item-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.cart-item-price {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.cart-footer {
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-soft);
+}
+
+/* Quick Order Card Styling */
+.quick-order-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--white);
+  padding: 36px 30px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  border: 1px solid var(--border-color);
+}
+
+.quick-order-card .form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: #f8fafc;
+  outline: none;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+
+.quick-order-card .form-control:focus {
+  border-color: var(--primary);
+  background: var(--white);
+}
+
+#placeOrderBtn:disabled {
+    pointer-events: none;
+    filter: saturate(.85);
+}
+
+.floating-cart-bar {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 22px !important;
+    transform: translateX(-50%);
+    z-index: 1050;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    min-width: 280px;
+    padding: 13px 24px;
+
+    background: rgba(21, 61, 41, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(229, 197, 116, .35);
+    border-radius: 50px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.22);
+
+    animation: cartFloatIn .6s ease both;
+    transition: box-shadow .3s ease;
+}
+
+.floating-cart-bar:hover {
+    box-shadow: 0 16px 42px rgba(0,0,0,.3);
+}
+
+@keyframes cartFloatIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 25px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media(max-width:600px) {
+    .floating-cart-bar {
+        bottom: 15px !important;
+        min-width: 0;
+        width: calc(100% - 30px);
+        padding: 12px 16px;
+        gap: 10px;
+    }
+}
+
+/* Callback form success notification */
+.callback-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    border: 1px solid #b8dfc0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #effaf1, #e2f5e6);
+    color: #185c2b;
+    animation: callbackSuccessIn .5s ease both;
+}
+
+.callback-alert-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #238443;
+    color: white;
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.callback-alert strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.callback-alert p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #416b4a;
+}
+
+@keyframes callbackSuccessIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+
+<!-- Floating Cart Button -->
+<div class="floating-cart-btn" id="openCartDrawer">
+    <i class="fas fa-shopping-basket" style="font-size: 1.2rem;"></i>
+    <span style="font-weight: 700;">My Cart</span>
+    <span class="cart-count-badge" id="cartBadgeCount">0</span>
+</div>
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header">
+
+    <span class="header-decoration decoration-1">🛒</span>
+
+    <span class="header-decoration decoration-2">📦</span>
+
+    <div class="container">
+
+        <div class="header-icon"></div>
+
+        <h1>Order Our Products</h1>
+
+        <p class="subtitle">
+
+            Fresh produce, dried value packs, and nutrient‑dense powders.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ========== PRODUCTS LIST ========== -->
+<section class="section-padding" id="products" style="background: var(--bg-soft); padding: 80px 0;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <div class="text-center" style="text-align: center; margin-bottom: 50px;">
+            <span class="section-tag" style="color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;">Catalog</span>
+            <h2 class="section-title" style="font-size: 2.25rem; font-weight: 800; color: var(--text-dark);">Premium Organic Harvest</h2>
+        </div>
+
+        <div class="products-grid">
+            
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div>
+                    <div class="product-image">
+                        <img src="{% static 'images/products/Fresh Oyster Pack.jpg' %}" alt="Fresh Oyster Pack">
+                    </div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 6px; font-weight: 700;">Fresh Oyster Pack (200g)</h4>
+                    <p style="color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">₹80.00</p>
+                </div>
+                <div class="product-actions">
+                    <button type="button" class="btn-add-cart" data-id="1" data-name="Fresh Oyster Pack (200g)" data-price="80">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                    <button type="button" class="btn-buy-now open-order-btn" data-product="Fresh Oyster Pack (200g)">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div>
+                    <div class="product-image">
+                        <img src="{% static 'images/products/Fresh Button Pack.jpg' %}" alt="Button Pack">
+                    </div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 6px; font-weight: 700;">Fresh Button Pack (200g)</h4>
+                    <p style="color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">₹90.00</p>
+                </div>
+                <div class="product-actions">
+                    <button type="button" class="btn-add-cart" data-id="2" data-name="Fresh Button Pack (200g)" data-price="90">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                    <button type="button" class="btn-buy-now open-order-btn" data-product="Fresh Button Pack (200g)">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div>
+                    <div class="product-image">
+                        <img src="{% static 'images/products/Dehydrated Oyster.jpg' %}" alt="Dried Oyster">
+                    </div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 6px; font-weight: 700;">Dehydrated Oyster (100g)</h4>
+                    <p style="color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">₹180.00</p>
+                </div>
+                <div class="product-actions">
+                    <button type="button" class="btn-add-cart" data-id="3" data-name="Dehydrated Oyster (100g)" data-price="180">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                    <button type="button" class="btn-buy-now open-order-btn" data-product="Dehydrated Oyster (100g)">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div>
+                    <div class="product-image">
+                        <img src="{% static 'images/products/Mushroom Powder.jpg' %}" alt="Mushroom Powder">
+                    </div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 6px; font-weight: 700;">Organic Mushroom Powder (250g)</h4>
+                    <p style="color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">₹250.00</p>
+                </div>
+                <div class="product-actions">
+                    <button type="button" class="btn-add-cart" data-id="4" data-name="Organic Mushroom Powder (250g)" data-price="250">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                    <button type="button" class="btn-buy-now open-order-btn" data-product="Organic Mushroom Powder (250g)">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div>
+                    <div class="product-image">
+                        <img src="{% static 'images/products/Mushroom Spawn.jpg' %}" alt="Mushroom Spawn">
+                    </div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 6px; font-weight: 700;">Commercial Mother Spawn (1kg)</h4>
+                    <p style="color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">₹120.00</p>
+                </div>
+                <div class="product-actions">
+                    <button type="button" class="btn-add-cart" data-id="5" data-name="Commercial Mother Spawn (1kg)" data-price="120">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                    <button type="button" class="btn-buy-now open-order-btn" data-product="Commercial Mother Spawn (1kg)">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div>
+                    <div class="product-image">
+                        <img src="{% static 'images/products/Mushroom Growing Kit.jpg' %}" alt="DIY Mushroom Kit">
+                    </div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 6px; font-weight: 700;">Home DIY Mushroom Grow Kit</h4>
+                    <p style="color: var(--gold); font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;">₹350.00</p>
+                </div>
+                <div class="product-actions">
+                    <button type="button" class="btn-add-cart" data-id="6" data-name="Home DIY Mushroom Grow Kit" data-price="350">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                    <button type="button" class="btn-buy-now open-order-btn" data-product="Home DIY Mushroom Grow Kit">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========== ENHANCED QUICK ORDER (CALLBACK REQUEST) ========== -->
+<section class="section-padding" id="order_request" style="background: var(--white); padding: 80px 20px;">
+    <div class="container">
+        <div class="quick-order-card">
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="callback-alert" role="status">
+            <div class="callback-alert-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <div>
+                <strong>
+                    {% if message.tags == 'success' %}
+                        Request Submitted Successfully!
+                    {% else %}
+                        Please Check Your Details
+                    {% endif %}
+                </strong>
+                <p>{{ message }}</p>
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
+
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Fast Assistance</span>
+                <h3 style="font-size: 1.75rem; font-weight: 800; color: var(--text-dark); margin-top: 4px;">Need Help or Bulk Ordering?</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Fill in your details below and our farm team will call you back within 30 minutes.</p>
+            </div>
+
+            <form method="post" action="{% url 'core:order' %}#order_request">
+                    <input type="hidden" name="form_type" value="callback">
+                    {% csrf_token %}
+                <input type="text" name="name" class="form-control" placeholder="Your Full Name *" required>
+                <input type="tel" name="phone" class="form-control" placeholder="Mobile Number *" required>
+                <input type="text" name="product" class="form-control" placeholder="Product name or Bulk quantity required *" required>
+                
+                <button type="submit" class="btn-buy-now" style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 8px;">
+                    <i class="fas fa-headset" style="margin-right: 8px;"></i> Request Instant Callback
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE-OUT CART DRAWER ========== -->
+<div class="cart-drawer-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--text-dark);">Your Cart</h3>
+        <button id="closeCartDrawer" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+    </div>
+    
+    <div class="cart-body" id="cartItemsContainer">
+        <!-- Cart Items dynamically populated by JS -->
+    </div>
+
+    <div class="cart-footer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <span style="font-weight: 700; color: var(--text-dark);">Total Amount:</span>
+            <span id="cartTotalAmount" style="font-size: 1.3rem; font-weight: 800; color: var(--gold);">₹0.00</span>
+        </div>
+        <button id="checkoutCartBtn" class="btn-buy-now" style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 8px;">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+<!-- ========== ORDER MODAL (SINGLE ITEM BUY NOW) ========== -->
+<div id="orderModal" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
+    <div style="background: #ffffff; width: 100%; max-width: 480px; border-radius: 16px; padding: 32px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+        <button id="closeModal" type="button" style="position: absolute; top: 18px; right: 18px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
+        
+        <h3 style="margin-bottom: 6px; color: var(--primary); font-weight: 800;">Complete Order</h3>
+        <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 20px;">Provide your delivery address to confirm dispatch.</p>
+
+        <form id="orderForm" method="post" action="{% url 'core:order' %}">
+            <input type="hidden" name="form_type" value="product_order">
+            {% csrf_token %}
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Selected Item</label>
+                <input type="text" id="selectedProduct" name="product_name" readonly style="width: 100%; padding: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 700; color: var(--primary); box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Your Full Name *</label>
+                <input type="text" name="customer_name" required placeholder="John Doe" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+                <div>
+                    <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Phone *</label>
+                    <input type="tel" name="phone" required placeholder="Phone number" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Quantity *</label>
+                    <input type="number" name="quantity" value="1" min="1" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px;">Delivery Address *</label>
+                <textarea name="address" rows="3" required placeholder="Complete address with PIN code" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" id="placeOrderBtn" class="btn-buy-now" style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 8px;">
+                <i class="fas fa-lock"></i> Confirm & Place Order
+            </button>
+        </form>
+    </div>
+</div>
+
+
+
+<!-- ========== INTERACTIVE CART & MODAL SCRIPT ========== -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let cart = [];
+
+    // Elements
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const openCartBtn = document.getElementById('openCartDrawer');
+    const closeCartBtn = document.getElementById('closeCartDrawer');
+    const cartContainer = document.getElementById('cartItemsContainer');
+    const cartBadgeCount = document.getElementById('cartBadgeCount');
+    const cartTotalAmount = document.getElementById('cartTotalAmount');
+
+    // Cart Drawer Handlers
+    const toggleCart = (show) => {
+        if (show) {
+            cartDrawer.classList.add('active');
+            cartOverlay.classList.add('active');
+        } else {
+            cartDrawer.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        }
+    };
+
+    openCartBtn.addEventListener('click', () => toggleCart(true));
+    closeCartBtn.addEventListener('click', () => toggleCart(false));
+    cartOverlay.addEventListener('click', () => toggleCart(false));
+
+    // Add To Cart Functionality
+    document.querySelectorAll('.btn-add-cart').forEach(button => {
+        button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const name = this.getAttribute('data-name');
+            const price = parseFloat(this.getAttribute('data-price'));
+
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+
+            updateCartUI();
+            toggleCart(true); // Open cart to show user item was added
+        });
+    });
+
+    // Update Cart Render
+    function updateCartUI() {
+        cartContainer.innerHTML = '';
+        let total = 0;
+        let count = 0;
+
+        if (cart.length === 0) {
+            cartContainer.innerHTML = '<p style="text-align: center; color: var(--text-muted); margin-top: 40px;">Your cart is currently empty.</p>';
+        } else {
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                count += item.qty;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'cart-item';
+                itemRow.innerHTML = `
+                    <div>
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">₹${item.price} x ${item.qty}</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <button onclick="changeQty('${item.id}', -1)" style="padding: 2px 8px; border-radius: 4px; border: 1px solid #ccc;">-</button>
+                        <span style="font-weight:700;">${item.qty}</span>
+                        <button onclick="changeQty('${item.id}', 1)" style="padding: 2px 8px; border-radius: 4px; border: 1px solid #ccc;">+</button>
+                    </div>
+                `;
+                cartContainer.appendChild(itemRow);
+            });
+        }
+
+        cartBadgeCount.innerText = count;
+        cartTotalAmount.innerText = `₹${total.toFixed(2)}`;
+    }
+
+    window.changeQty = function(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+    };
+
+    // Modal Buy Now Handling
+    const modal = document.getElementById('orderModal');
+    const closeModal = document.getElementById('closeModal');
+    const selectedProductInput = document.getElementById('selectedProduct');
+
+    document.querySelectorAll('.open-order-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            selectedProductInput.value = this.getAttribute('data-product');
+            modal.style.display = 'flex';
+        });
+    });
+
+    closeModal.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // Submit checkout to Django. The confirmation page is shown only
+    // after the server successfully saves the order and redirects.
+    const orderForm = document.getElementById('orderForm');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+    if (orderForm && placeOrderBtn) {
+        orderForm.addEventListener('submit', function () {
+            if (!orderForm.checkValidity()) return;
+
+            placeOrderBtn.disabled = true;
+            placeOrderBtn.innerHTML =
+                '<i class="fas fa-spinner fa-spin"></i> Processing Your Order...';
+            placeOrderBtn.style.opacity = '0.8';
+            placeOrderBtn.style.cursor = 'wait';
+        });
+    }
+
+    // Checkout button from Cart
+    document.getElementById('checkoutCartBtn').addEventListener('click', () => {
+        if(cart.length === 0) return alert('Your cart is empty!');
+        const itemNames = cart.map(i => `${i.name} (x${i.qty})`).join(', ');
+        selectedProductInput.value = itemNames;
+        toggleCart(false);
+        modal.style.display = 'flex';
+    });
+});
+</script>
+
+{% endblock %}

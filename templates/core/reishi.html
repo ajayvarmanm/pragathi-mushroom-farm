@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<section class="page-header">
+    <!-- Decorative elements -->
+    <span class="header-decoration decoration-1">🍄</span>
+    <span class="header-decoration decoration-2">🌱</span>
+
+    <div class="container">
+        
+        <h1>Explore Varieties</h1>
+        <p class="subtitle">
+           Fresh, nutritious &amp; naturally grown mushrooms for every taste
+        </p>
+    </div>
+</section>
+
+
+<div style="background: linear-gradient(135deg, #0f2a1b 0%, #1e293b 100%); color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding-bottom: 80px;">
+
+    <!-- HERO SECTION -->
+    <section style="max-width: 1100px; margin: 0 auto; padding: 60px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+        <div style="flex: 1 1 450px;">
+            <span style="background: rgba(168, 85, 247, 0.1); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">
+                Mushroom of Immortality
+            </span>
+            <h1 style="font-size: 3rem; font-weight: 800; margin: 16px 0; color: #ffffff; line-height: 1.1;">
+                Reishi Mushroom
+            </h1>
+            <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 24px;">
+ A legendary medicinal fungus known for stress adaptation, restful sleep, and deep cellular immune fortification.
+            </p>
+        </div>
+        <div style="flex: 1 1 400px;">
+            <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 16px; backdrop-filter: blur(12px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+                <img src="/static/images/mushrooms/Reishi.jpg" alt="Reishi Mushroom" style="width: 100%; height: 320px; object-fit: cover; border-radius: 16px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section style="max-width: 900px; margin: 0 auto 60px auto; padding: 0 20px; text-align: center;">
+        <h2 style="font-size: 1.8rem; color: #ffffff; margin-bottom: 16px;">About Reishi Mushroom</h2>
+        <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.8;">
+The reishi mushroom (Ganoderma lucidum), also known as lingzhi, is a woody, glossy fungus famous for boosting the immune system, reducing stress, and fighting fatigue        </p>
+    </section>
+
+    <!-- BENEFITS GRID -->
+    <section style="max-width: 1100px; margin: 0 auto 60px auto; padding: 0 20px;">
+        <h2 style="font-size: 1.8rem; color: #ffffff; text-align: center; margin-bottom: 40px;">Key Health Benefits</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 28px; border-radius: 20px;">
+                <div style="font-size: 1.8rem; margin-bottom: 12px;">🧘</div>
+                <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 8px;">Adaptogenic Calm</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">Helps the body buffer stress signals and balance cortisol levels.</p>
+            </div>
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 28px; border-radius: 20px;">
+                <div style="font-size: 1.8rem; margin-bottom: 12px;">🌙</div>
+                <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 8px;">Sleep Optimization</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">Promotes deep REM sleep cycles without causing morning drowsiness.</p>
+            </div>
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 28px; border-radius: 20px;">
+                <div style="font-size: 1.8rem; margin-bottom: 12px;">🧬</div>
+                <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 8px;">Triterpenoid Complex</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">Unique organic compounds offer potent anti-allergic and anti-inflammatory action.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUTRITION TABLE -->
+    <section style="max-width: 680px; margin: 0 auto; padding: 0 20px;">
+        <h2 style="font-size: 1.5rem; color: #ffffff; text-align: center; margin-bottom: 24px;">Bioactive Value (Powder Extract Per 100g)</h2>
+        <div style="background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(16px); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden;">
+            <table style="width: 100%; border-collapse: separate; border-spacing: 0; text-align: left;">
+                <thead>
+                    <tr style="background: rgba(15, 23, 42, 0.4);">
+                        <th style="padding: 18px 28px; font-size: 0.75rem; text-transform: uppercase; color: #64748b;">Active Compound</th>
+                        <th style="padding: 18px 28px; font-size: 0.75rem; text-transform: uppercase; color: #64748b; text-align: right;">Presence</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.95rem; color: #f1f5f9;">
+                    <tr><td style="padding: 16px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">Beta-Glucans</td><td style="padding: 16px 28px; text-align: right; font-weight: 700;">> 30%</td></tr>
+                    <tr><td style="padding: 16px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">Triterpenes</td><td style="padding: 16px 28px; text-align: right; font-weight: 700;">> 3.5%</td></tr>
+                    <tr><td style="padding: 16px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">Polysaccharides</td><td style="padding: 16px 28px; text-align: right; font-weight: 700;">Rich</td></tr>
+                    <tr><td style="padding: 16px 28px;">Adaptogenic Power</td><td style="padding: 16px 28px; text-align: right;"><span style="background: rgba(168, 85, 247, 0.2); color: #c084fc; font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 50px;">MAXIMUM</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div style="text-align:center; margin-top:30px;">
+            <a href="{% url 'core:varieties' %}" class="btn btn-primary" >
+                    <i class="fas fa-arrow-left"></i> Back To Varieties
+                </a>
+        </div>
+
+</div>
+{% endblock %}

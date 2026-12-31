@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header">
+    <!-- Decorative elements -->
+    <span class="header-decoration decoration-1">🍄</span>
+    <span class="header-decoration decoration-2">🌱</span>
+
+    <div class="container">
+        
+        <h1>Explore Varieties</h1>
+        <p class="subtitle">
+           Fresh, nutritious &amp; naturally grown mushrooms for every taste
+        </p>
+    </div>
+</section>
+
+
+
+<div style="background: linear-gradient(135deg, #0f2a1b 0%, #1e293b 100%); color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding-bottom: 80px;">
+
+    <!-- HERO SECTION -->
+    <section style="max-width: 1100px; margin: 0 auto; padding: 60px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+        <div style="flex: 1 1 450px;">
+            <span style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">
+                Popular Daily Culinary
+            </span>
+            <h1 style="font-size: 3rem; font-weight: 800; margin: 16px 0; color: #ffffff; line-height: 1.1;">
+                Button Mushroom
+            </h1>
+            <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 24px;">
+                The classic white mushroom with a crisp texture and mild, versatile taste. Perfect for daily cooking, sautés, and soups.
+            </p>
+        </div>
+        <div style="flex: 1 1 400px;">
+            <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 16px; backdrop-filter: blur(12px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+                <img src="/static/images/mushrooms/button.jpg" alt="Button Mushroom" style="width: 100%; height: 320px; object-fit: cover; border-radius: 16px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section style="max-width: 900px; margin: 0 auto 60px auto; padding: 0 20px; text-align: center;">
+        <h2 style="font-size: 1.8rem; color: #ffffff; margin-bottom: 16px;">About Button Mushroom</h2>
+        <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.8;">
+Button mushrooms (Agaricus bisporus) are the most popular, widely cultivated, and consumed edible fungi in the world, known for their smooth white caps, mild flavor, and meaty texture. They are low in calories yet rich in protein, antioxidants, and B vitamins.        </p>
+    </section>
+
+    <!-- BENEFITS GRID -->
+    <section style="max-width: 1100px; margin: 0 auto 60px auto; padding: 0 20px;">
+        <h2 style="font-size: 1.8rem; color: #ffffff; text-align: center; margin-bottom: 40px;">Key Health Benefits</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 28px; border-radius: 20px;">
+                <div style="font-size: 1.8rem; margin-bottom: 12px;">❤️</div>
+                <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 8px;">Heart Friendly</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">Low sodium and zero fat make it ideal for maintaining blood pressure.</p>
+            </div>
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 28px; border-radius: 20px;">
+                <div style="font-size: 1.8rem; margin-bottom: 12px;">🛡️</div>
+                <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 8px;">Immune Health</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">Contains ergothioneine, a powerful antioxidant that combats inflammation.</p>
+            </div>
+            <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 28px; border-radius: 20px;">
+                <div style="font-size: 1.8rem; margin-bottom: 12px;">🌱</div>
+                <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 8px;">Weight Control</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">Very low in calories (only 22 kcal/100g) while staying nutrient dense.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUTRITION TABLE -->
+    <section style="max-width: 680px; margin: 0 auto; padding: 0 20px;">
+        <h2 style="font-size: 1.5rem; color: #ffffff; text-align: center; margin-bottom: 24px;">Nutritional Value (Per 100g)</h2>
+        <div style="background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(16px); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden;">
+            <table style="width: 100%; border-collapse: separate; border-spacing: 0; text-align: left;">
+                <thead>
+                    <tr style="background: rgba(15, 23, 42, 0.4);">
+                        <th style="padding: 18px 28px; font-size: 0.75rem; text-transform: uppercase; color: #64748b;">Nutrient</th>
+                        <th style="padding: 18px 28px; font-size: 0.75rem; text-transform: uppercase; color: #64748b; text-align: right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.95rem; color: #f1f5f9;">
+                    <tr><td style="padding: 16px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">Protein</td><td style="padding: 16px 28px; text-align: right; font-weight: 700;">3.1g</td></tr>
+                    <tr><td style="padding: 16px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">Dietary Fiber</td><td style="padding: 16px 28px; text-align: right; font-weight: 700;">1.0g</td></tr>
+                    <tr><td style="padding: 16px 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">Potassium</td><td style="padding: 16px 28px; text-align: right; font-weight: 700;">318mg</td></tr>
+                    <tr><td style="padding: 16px 28px;">Antioxidants</td><td style="padding: 16px 28px; text-align: right;"><span style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 50px;">HIGH</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div style="text-align:center; margin-top:30px;">
+            <a href="{% url 'core:varieties' %}" class="btn btn-primary" >
+                    <i class="fas fa-arrow-left"></i> Back To Varieties
+                </a>
+        </div>
+
+</div>
+{% endblock %}

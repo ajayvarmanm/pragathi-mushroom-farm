@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mushroom Varieties - Pragathi Mushroom Farms{% endblock %}
+
+{% block content %}
+
+<!-- ========== PAGE HEADER ========== -->
+<section class="page-header">
+    <span class="header-decoration decoration-1">🍄</span>
+    <span class="header-decoration decoration-2">🌿</span>
+    <div class="container">
+        <div class="header-icon"></div>
+        <h1>Our Mushroom Varieties</h1>
+        <p class="subtitle">
+            Fresh, nutritious &amp; naturally grown mushrooms for every taste.
+        </p>
+    </div>
+</section>
+
+<!-- ========== MUSHROOM VARIETIES ========== -->
+
+<!-- ========== PREMIUM MUSHROOM VARIETIES ========== -->
+<section class="section-padding mushroom-varieties-section" id="varieties">
+    <div class="container">
+
+        <div class="text-center reveal mushroom-heading">
+            <span class="section-tag">Fresh From Our Farm</span>
+            <h2 class="section-title">Explore Our Mushroom Varieties</h2>
+            <p class="section-subtitle">
+                Discover nature's finest mushrooms, carefully cultivated
+                for freshness, flavour and quality.
+            </p>
+        </div>
+
+
+
+<!-- ========== BENTO MUSHROOM VARIETIES ========== -->
+<div class="mushroom-bento-grid">
+
+    <!-- 1. Featured Oyster -->
+    <a href="{% url 'core:oyster' %}"
+       class="bento-card bento-featured">
+
+        <img src="{% static 'images/mushrooms/oyster.jpg' %}"
+             alt="Fresh Oyster Mushrooms">
+
+        <div class="bento-overlay">
+            <span class="bento-tag">POPULAR CHOICE</span>
+
+            <div class="bento-card-info">
+                <span class="bento-number">01 / OUR VARIETIES</span>
+                <h3>Fresh Oyster Mushrooms</h3>
+                <p>Delicate texture with protein and essential vitamins.</p>
+
+                <span class="bento-link">
+                    Discover More <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <!-- 2. Button -->
+    <a href="{% url 'core:button' %}" class="bento-card">
+
+        <img src="{% static 'images/mushrooms/button.jpg' %}"
+             alt="White Button Mushrooms">
+
+        <div class="bento-overlay">
+            <span class="bento-tag">EVERYDAY FAVOURITE</span>
+
+            <div class="bento-card-info">
+                <h3>White Button Mushrooms</h3>
+                <p>Perfect for everyday recipes.</p>
+
+                <span class="bento-link">
+                    Explore <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <!-- 3. Milky -->
+    <a href="{% url 'core:milky' %}" class="bento-card">
+
+        <img src="{% static 'images/mushrooms/Milky.jpg' %}"
+             alt="Milky Mushrooms">
+
+        <div class="bento-overlay">
+            <span class="bento-tag">INDIAN FAVOURITE</span>
+
+            <div class="bento-card-info">
+                <h3>Milky Mushrooms</h3>
+                <p>Meaty texture and rich dietary fibre.</p>
+
+                <span class="bento-link">
+                    Explore <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <!-- 4. Shiitake -->
+    <a href="{% url 'core:shiitake' %}" class="bento-card">
+
+        <img src="{% static 'images/mushrooms/Shiitake.jpg' %}"
+             alt="Shiitake Mushrooms">
+
+        <div class="bento-overlay">
+            <span class="bento-tag">GOURMET</span>
+
+            <div class="bento-card-info">
+                <h3>Shiitake Mushrooms</h3>
+                <p>Known for their deep umami flavour.</p>
+
+                <span class="bento-link">
+                    Explore <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <!-- 5. Lion's Mane -->
+    <a href="{% url 'core:mane' %}" class="bento-card">
+
+        <img src="{% static 'images/mushrooms/Mane.jpg' %}"
+             alt="Lion's Mane Mushrooms">
+
+        <div class="bento-overlay">
+            <span class="bento-tag">UNIQUE VARIETY</span>
+
+            <div class="bento-card-info">
+                <h3>Lion's Mane Mushrooms</h3>
+                <p>Distinctive appearance and texture.</p>
+
+                <span class="bento-link">
+                    Explore <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <!-- 6. Reishi -->
+    <a href="{% url 'core:reishi' %}" class="bento-card">
+
+        <img src="{% static 'images/mushrooms/Reishi.jpg' %}"
+             alt="Ganoderma Reishi Mushrooms">
+
+        <div class="bento-overlay">
+            <span class="bento-tag">SPECIALITY</span>
+
+            <div class="bento-card-info">
+                <h3>Ganoderma / Reishi</h3>
+                <p>Traditionally valued for extracts and supplements.</p>
+
+                <span class="bento-link">
+                    Explore <i class="fas fa-arrow-right"></i>
+                </span>
+            </div>
+        </div>
+    </a>
+
+</div>
+
+
+
+        <div class="mushroom-process-link">
+            <a href="{% url 'core:process' %}" class="btn btn-primary">
+                Discover Our Farming Process
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ========== PRODUCTS PREVIEW ========== -->
+<section class="section-padding" id="products-preview" style="background: var(--white);">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-tag">Our Products</span>
+            <h2 class="section-title">Premium Mushroom Products</h2>
+            <p class="section-subtitle">
+                From fresh mushrooms to convenient dried and powdered forms.
+            </p>
+        </div>
+
+        <!-- Show 3 product cards as preview -->
+        <div class="products-grid" style="max-width:900px; margin:0 auto;">
+            <div class="product-card reveal delay-1">
+                <img src="{% static 'images//products/fresh mushrooms.jpg' %}" alt="Fresh Mushrooms"  onerror="this.style.display='none';">
+                <h4>Fresh Mushrooms</h4>
+                <p>Harvested daily, delivered fresh to your kitchen.</p>
+                <a href="{% url 'core:order' %}#products" class="btn-sm">Order Now</a>
+            </div>
+            <div class="product-card reveal delay-2">
+                <img src="{% static 'images/products/Dehydrated Oyster.jpg' %}" alt="Dried Mushrooms"  style="width: 100%; height: 180px;" onerror="this.style.display='none';">
+                <h4>Dried Mushrooms</h4>
+                <p>Long shelf life, perfect for storage and travel.</p>
+                <a href="{% url 'core:order' %}#products" class="btn-sm">Order Now</a>
+            </div>
+            <div class="product-card reveal delay-3">
+                <img src="{% static 'images/products/Organic Mushroom Powder.jpg' %}" alt="Mushroom Powder"  onerror="this.style.display='none';">
+                <h4>Mushroom Powder</h4>
+                <p>Nutrient-rich powder for soups, smoothies, and more.</p>
+                <a href="{% url 'core:order' %}#products" class="btn-sm">Order Now</a>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+            <a href="{% url 'core:order' %}" class="btn btn-gold">
+                <i class="fas fa-eye"></i> View All Products
+            </a>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ========== NUTRITION TABLE ========== -->
+<section class="section-padding" style="background: var(--bg);">
+    <div class="container text-center">
+        <span class="section-tag">Nutrition</span>
+        <h2 class="section-title">Nutritional Value Per 100g</h2>
+        <div style="max-width:700px; margin:20px auto; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;">
+            <table style="width:100%; border-collapse:collapse;">
+                <thead style="background:var(--primary); color:white;">
+                    <tr><th style="padding:12px;">Nutrient</th><th style="padding:12px;">Amount</th></tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid #eee;"><td style="padding:10px;">Protein</td><td style="padding:10px;">3.1g</td></tr>
+                    <tr style="border-bottom:1px solid #eee;"><td style="padding:10px;">Fiber</td><td style="padding:10px;">2.5g</td></tr>
+                    <tr style="border-bottom:1px solid #eee;"><td style="padding:10px;">Vitamin D</td><td style="padding:10px;">7 IU</td></tr>
+                    <tr style="border-bottom:1px solid #eee;"><td style="padding:10px;">Iron</td><td style="padding:10px;">0.8mg</td></tr>
+                    <tr><td style="padding:10px;">Antioxidants</td><td style="padding:10px;">High</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<!-- ========== QUALITY CERTIFICATIONS ========== -->
+<section class="section-padding" style="background: var(--bg); padding: 60px 0;">
+    
+    
+    <div class="container text-center">
+        <span class="section-tag">Quality</span>
+        <h2 class="section-title">Certified Quality</h2>
+        <div style="display:flex; justify-content:center; gap:50px; flex-wrap:wrap; margin-top:30px;">
+            <div><i class="fas fa-certificate" style="font-size:3rem; color:var(--gold);"></i><p style="margin-top:10px; font-weight:500;">Organic Certified</p></div>
+            <div><i class="fas fa-award" style="font-size:3rem; color:var(--gold);"></i><p style="margin-top:10px; font-weight:500;">ISO 22000 Standards</p></div>
+            <div><i class="fas fa-leaf" style="font-size:3rem; color:var(--gold);"></i><p style="margin-top:10px; font-weight:500;">Sustainable Farming</p></div>
+        </div>
+    </div>
+</section>
+<!-- ========== SEASONAL AVAILABILITY ========== -->
+<section class="section-padding" style="background: var(--white);">
+    <div class="container text-center">
+        <span class="section-tag">Seasonality</span>
+        <h2 class="section-title">Available Year-Round</h2>
+        <p class="section-subtitle">We grow mushrooms throughout the year using controlled environments.</p>
+        <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:20px;">
+            <span style="background:#e8f5e9; padding:8px 20px; border-radius:50px; font-weight:500;">Oyster – All Seasons</span>
+            <span style="background:#e8f5e9; padding:8px 20px; border-radius:50px; font-weight:500;">Button – All Seasons</span>
+            <span style="background:#e8f5e9; padding:8px 20px; border-radius:50px; font-weight:500;">Shiitake – All Seasons</span>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
