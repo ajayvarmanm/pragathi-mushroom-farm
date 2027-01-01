@@ -1,19 +1,116 @@
-# Pragathi Mushroom Farm
+# Pragathi Mushroom Farms
 
-A Django-powered website for Pragathi Mushroom Farm, featuring mushroom varieties, products, gallery, contact enquiries, franchise applications and job applications.
+A responsive mushroom farming and business website built for **Pragathi Mushroom Farms**. It introduces the farm, showcases mushroom varieties, presents products for ordering, and provides contact and franchise enquiry journeys.
 
-## Tech stack
-- Python
-- Django 6.0.7
-- HTML, CSS and JavaScript
-- SQLite for local development
+## Live Website
 
-## Run locally
+**[Visit Pragathi Mushroom Farms](https://pragathi-mushroom-farm.vercel.app/)**
 
-1. Create and activate a virtual environment.
-2. Install dependencies: `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` and set a unique `DJANGO_SECRET_KEY`.
-4. Run migrations: `python manage.py migrate`
-5. Start the server: `python manage.py runserver`
+## Screenshots
 
-Do not commit `.env`, database files, uploaded media, or credentials.
+### Home
+![Home page](screenshots/home.png)
+
+### Mushroom Varieties
+![Mushroom varieties](screenshots/mushroom-varieties.png)
+
+### Mushroom Details
+![Mushroom Details](screenshots/mushroom-details.png)
+
+### Product Catalogue
+![Product catalogue](screenshots/order-products.png)
+
+### Gallery
+![Gallery](screenshots/gallery.png)
+
+### Contact
+![Contact page](screenshots/contact.png)
+
+### Franchise
+![Franchise page](screenshots/franchise.png)
+
+### Order Confirmation
+![Order confirmation](screenshots/order-confirmation.png)
+
+## Features
+
+- Responsive home page introducing Pragathi Mushroom Farms.
+- Mushroom varieties showcase.
+- Product catalogue with add-to-cart and buy-now actions.
+- Order confirmation page.
+- Gallery with category filters.
+- Contact enquiry form and business contact information.
+- Franchise information and application journey.
+- WhatsApp contact shortcut.
+- Django admin interface for site administration.
+
+## Technology Stack
+
+- **Backend:** Python, Django
+- **Frontend:** Django templates, HTML, CSS and JavaScript
+- **Database:** SQLite for local development; PostgreSQL (Neon) for the deployed environment
+- **Deployment:** Vercel
+- **Source control:** Git and GitHub
+
+## Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ajayvarmanm/pragathi-mushroom-farm.git
+cd pragathi-mushroom-farm
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Windows:
+```bash
+venv\\Scripts\\activate
+```
+
+macOS / Linux:
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Apply database migrations
+
+```bash
+python manage.py migrate
+```
+
+### 5. Start the development server
+
+```bash
+python manage.py runserver
+```
+
+Open **http://127.0.0.1:8000/** in your browser.
+
+## Deployment
+
+The live website is deployed on Vercel. The deployed environment uses environment-based configuration and PostgreSQL through Neon.
+
+## Future Improvements
+
+- Add dedicated SEO settings and optimization, including editable page titles and meta descriptions.
+- Add Open Graph metadata for better social media sharing previews.
+- Add XML sitemap, `robots.txt`, and structured data to improve search engine discovery.
+
+## Repository
+
+[github.com/ajayvarmanm/pragathi-mushroom-farm](https://github.com/ajayvarmanm/pragathi-mushroom-farm)
+
+---
+
+**Pragathi Mushroom Farms** — Fresh • Natural • Healthy
