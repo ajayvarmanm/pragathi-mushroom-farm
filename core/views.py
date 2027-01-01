@@ -680,42 +680,18 @@ def franchise_success(request):
 # JOB APPLICATION
 # =====================================================
 
+
 def apply_view(request):
 
     if request.method == 'POST':
 
-        full_name = request.POST.get(
-            'full_name', ''
-        ).strip()
+        full_name = request.POST.get('full_name', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        role = request.POST.get('role', '').strip()
+        cover_letter = request.POST.get('cover_letter', '').strip()
 
-        email = request.POST.get(
-            'email', ''
-        ).strip()
-
-        phone = request.POST.get(
-            'phone', ''
-        ).strip()
-
-        role = request.POST.get(
-            'role', ''
-        ).strip()
-
-        resume = request.FILES.get('resume')
-
-        cover_letter = request.POST.get(
-            'cover_letter', ''
-        ).strip()
-
-        if full_name and email and role and resume:
-
-            JobApplication.objects.create(
-                full_name=full_name,
-                email=email,
-                phone=phone,
-                role=role,
-                resume=resume,
-                cover_letter=cover_letter,
-            )
+        if full_name and email and role:
 
             messages.success(
                 request,
@@ -725,10 +701,10 @@ def apply_view(request):
             )
 
         else:
-
             messages.error(
                 request,
                 "Please fill in all required fields."
             )
 
     return redirect(f"{reverse('core:about')}#careers")
+
